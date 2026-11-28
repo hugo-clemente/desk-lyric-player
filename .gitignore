@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.vercel/
+.DS_Store
+.lgd-nfy*
+# Spotify tokens and local settings live in ~/.config/lyricpi on the device; never in this repo.
+token.json
+config.env

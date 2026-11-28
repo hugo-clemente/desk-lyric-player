@@ -1,0 +1,60 @@
+/* Pages a phone sees while connecting Spotify. relay/index.html carries a copy of these rules. */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/bricolage-600-latin.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Figtree';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/figtree-latin.woff2) format('woff2');
+}
+
+:root {
+  --bg: #141418;
+  --fg: #ecebe6;
+  --dim: rgba(236, 235, 230, 0.62);
+  --accent: #e9bf6a;
+  --warn: #e0896a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0; min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center;
+  padding: 32px 28px 12vh;
+  color: var(--fg);
+  font: 500 18px/1.5 'Figtree', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(90vmax 70vmax at 12% -8%, rgba(233, 191, 106, 0.20), transparent 62%),
+    radial-gradient(80vmax 60vmax at 110% 108%, rgba(96, 88, 140, 0.20), transparent 60%),
+    var(--bg);
+}
+main { width: 100%; max-width: 420px; margin: 0 auto; }
+.mark {
+  width: 64px; height: 64px; border-radius: 50%;
+  display: grid; place-items: center;
+  margin-bottom: 30px;
+  color: var(--accent);
+  background: rgba(233, 191, 106, 0.12);
+  box-shadow: inset 0 0 0 1.5px rgba(233, 191, 106, 0.45);
+}
+.mark svg { width: 34px; height: 34px; fill: currentColor; }
+body.ok .mark { color: #16161a; background: var(--accent); box-shadow: 0 14px 40px -12px rgba(233, 191, 106, 0.7); }
+body.error .mark { color: var(--warn); background: rgba(224, 137, 106, 0.12); box-shadow: inset 0 0 0 1.5px rgba(224, 137, 106, 0.5); }
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--accent);
+}
+h1 {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif; font-weight: 600;
+  font-size: 44px; line-height: 1.04; letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.text { margin: 18px 0 0; font-size: 19px; color: var(--dim); text-wrap: pretty; }

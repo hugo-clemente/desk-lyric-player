@@ -1,0 +1,17 @@
+[Unit]
+Description=Desk Lyric Player backend (Spotify, lyrics, knob and key)
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/lyricpi
+ExecStart=/usr/bin/python3 -m lyricpi
+Environment=PYTHONUNBUFFERED=1
+# lgpio writes its notification pipes into the working directory, which pi owns.
+Environment=GPIOZERO_PIN_FACTORY=lgpio
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

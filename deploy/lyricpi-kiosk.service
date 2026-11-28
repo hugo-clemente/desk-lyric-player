@@ -1,0 +1,43 @@
+# Cage + Chromium kiosk on tty1, laid out like cage's wiki unit ("Starting Cage on boot with systemd").
+[Unit]
+Description=Desk Lyric Player kiosk (cage + Chromium) on tty1
+After=systemd-user-sessions.service plymouth-quit-wait.service
+After=dbus.socket systemd-logind.service
+Wants=dbus.socket systemd-logind.service
+After=lyricpi.service
+Wants=lyricpi.service
+Conflicts=getty@tty1.service
+After=getty@tty1.service
+ConditionPathExists=/dev/tty0
+
+[Service]
+Type=simple
+User=pi
+PAMName=login
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+StandardInput=tty-fail
+StandardOutput=journal
+StandardError=journal
+UtmpIdentifier=tty1
+UtmpMode=user
+# Start even if the touch controller enumerates late.
+Environment=WLR_LIBINPUT_NO_DEVICES=1
+# Chromium would show an error page forever if it loaded before the backend listens.
+ExecStartPre=/home/pi/lyricpi/deploy/wait-for-backend.sh
+# The panel is portrait; the page rotates itself (ROTATION in config.env), so cage leaves the output as is.
+# --incognito: no "restore pages?" bubble after a power cut.
+ExecStart=/usr/bin/cage -d -- /usr/bin/chromium \
+  --kiosk --incognito --noerrdialogs --disable-infobars --no-first-run \
+  --password-store=basic --ozone-platform=wayland \
+  --disable-features=TranslateUI --check-for-update-interval=31536000 \
+  --overscroll-history-navigation=0 --disable-pinch \
+  http://127.0.0.1:8888/?kiosk=1
+ExecStartPost=-/usr/bin/chvt 1
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=graphical.target

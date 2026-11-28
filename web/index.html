@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Desk Lyric Player</title>
+<link rel="preload" href="/web/fonts/bricolage-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/web/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/web/style.css">
+<script src="/config.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 5.3v13.4a1.1 1.1 0 0 0 1.68.93l10.6-6.7a1.1 1.1 0 0 0 0-1.86L9.18 4.37A1.1 1.1 0 0 0 7.5 5.3z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5.8" y="4.6" width="4.3" height="14.8" rx="1.4"/><rect x="13.9" y="4.6" width="4.3" height="14.8" rx="1.4"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M4.6 6.1v11.8a1.05 1.05 0 0 0 1.62.88l8.7-5.9a1.05 1.05 0 0 0 0-1.76l-8.7-5.9A1.05 1.05 0 0 0 4.6 6.1z"/><rect x="16.6" y="4.9" width="2.8" height="14.2" rx="1.4"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M3.5 9.6v4.8c0 .6.5 1.1 1.1 1.1h2.9l4.3 3.5c.55.45 1.4.06 1.4-.66V5.66c0-.72-.85-1.1-1.4-.66L7.5 8.5H4.6c-.6 0-1.1.5-1.1 1.1z"/><path class="wave" d="M16.2 8.7a4.6 4.6 0 0 1 0 6.6M18.9 6.1a8.4 8.4 0 0 1 0 11.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3.5 9.6v4.8c0 .6.5 1.1 1.1 1.1h2.9l4.3 3.5c.55.45 1.4.06 1.4-.66V5.66c0-.72-.85-1.1-1.4-.66L7.5 8.5H4.6c-.6 0-1.1.5-1.1 1.1z"/><path d="M16.4 9.4l5 5.2M21.4 9.4l-5 5.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2.6 8.9a14 14 0 0 1 18.8 0M5.7 12.2a9.4 9.4 0 0 1 12.6 0M8.8 15.4a4.9 4.9 0 0 1 6.4 0M3.8 3.6l16.4 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="18.9" r="1.35"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="11" y="10.4" width="2" height="6.2" rx="1"/><circle cx="12" cy="7.7" r="1.2"/></symbol>
+</svg>
+
+<div id="stage" data-view="none">
+  <div id="bg" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="shade"></div>
+  </div>
+
+  <section id="player" class="view" aria-label="Now playing">
+    <div id="lyrics-pane">
+      <div id="synced" class="synced"></div>
+      <div id="plain" class="plain"><div class="plain-tag">Lyrics not synced</div><div class="plain-inner"></div></div>
+      <div id="lyric-msg" class="lyric-msg"></div>
+    </div>
+
+    <aside id="side">
+      <div class="cover">
+        <div class="art-fallback"><svg><use href="#i-speaker"/></svg></div>
+      </div>
+      <div class="meta">
+        <h1 id="title"></h1>
+        <p id="artist"></p>
+      </div>
+      <div class="progress">
+        <div class="bar"><div class="fill"></div></div>
+        <div class="times"><span id="elapsed">0:00</span><span id="remaining">-0:00</span></div>
+      </div>
+      <div class="controls">
+        <button class="ctl prev" data-cmd="prev" aria-label="Previous"><svg><use href="#i-next"/></svg></button>
+        <button class="ctl play" data-cmd="toggle" aria-label="Play or pause"><svg class="g-play"><use href="#i-play"/></svg><svg class="g-pause"><use href="#i-pause"/></svg></button>
+        <button class="ctl next" data-cmd="next" aria-label="Next"><svg><use href="#i-next"/></svg></button>
+      </div>
+    </aside>
+
+    <footer id="status">
+      <span class="dot"></span><span id="device"></span>
+      <svg class="muted-icon"><use href="#i-muted"/></svg>
+    </footer>
+  </section>
+
+  <section id="idle" class="view" aria-label="Nothing playing">
+    <div class="clock" id="clock">--:--</div>
+    <div class="date" id="date"></div>
+    <p class="caption"><span class="dot"></span><span id="idle-caption">Nothing playing</span></p>
+  </section>
+
+  <section id="login" class="view" aria-label="Connect Spotify">
+    <div class="login-copy">
+      <p class="eyebrow">Desk Lyric Player</p>
+      <h1 id="login-title">Scan to connect Spotify</h1>
+      <p class="login-sub" id="login-sub">Use a phone on the same Wi-Fi</p>
+      <ol class="steps">
+        <li><span class="n">1</span>Point your phone's camera at the code</li>
+        <li><span class="n">2</span>Log in to Spotify</li>
+        <li><span class="n">3</span>Lyrics show up here</li>
+      </ol>
+    </div>
+    <div class="login-code">
+      <div class="qr-tile" id="qr"></div>
+      <div class="wifi-tile" aria-hidden="true"><svg><use href="#i-wifi-off"/></svg></div>
+      <p class="login-url" id="login-url"></p>
+    </div>
+  </section>
+
+  <div id="hud" class="hud" role="status">
+    <svg class="hud-icon"><use href="#i-speaker"/></svg>
+    <div class="hud-bar"><div class="hud-fill"></div></div>
+    <span class="hud-label"></span>
+  </div>
+
+  <div id="conn" class="conn"><span class="dot"></span>Reconnecting</div>
+</div>
+
+<script src="/web/vendor/qrcode.js"></script>
+<script src="/web/app.js"></script>
+</body>
+</html>
