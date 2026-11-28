@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xSj6TbA984z9sUjDPhqrNotPEcKuxgFlip3PCWZ7gg0='; style-src 'sha256-YhM4AEaWzkiYLXKohbfX95nxxK5foQ7KmUl3QlKWtk8='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xSj6TbA984z9sUjDPhqrNotPEcKuxgFlip3PCWZ7gg0='; style-src 'sha256-bA7FagE8jPVLEqeA/t6xKKnusBDzKL9T8ppwuxQYTDY='; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#141418">
 <title>Desk Lyric Player</title>
@@ -35,7 +35,6 @@ main { width: 100%; max-width: 420px; margin: 0 auto; }
 .mark .spin { transform-origin: 12px 12px; animation: spin 1s linear infinite; }
 .mark .bang { display: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.eyebrow { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
 h1 { margin: 0; font-size: 40px; font-weight: 650; line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; }
 .text { margin: 18px 0 0; font-size: 19px; color: var(--dim); text-wrap: pretty; }
 .go {
@@ -58,7 +57,6 @@ body.error .go { display: none; }
     <path class="spin" d="M12 5.5a6.5 6.5 0 1 1-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
     <g class="bang"><path d="M12 7.2v6.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.3" fill="currentColor"/></g>
   </svg></div>
-  <p class="eyebrow">Desk Lyric Player</p>
   <h1 id="title">Continuing to your Desk Lyric Player…</h1>
   <p class="text" id="text">If nothing happens, tap Continue.</p>
   <a class="go" id="go" href="#">Continue</a>
