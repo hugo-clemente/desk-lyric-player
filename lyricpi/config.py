@@ -10,7 +10,7 @@ from pathlib import Path
 
 # Built in so nobody needs a Spotify developer account. A PKCE client id is not a secret:
 # it travels in every login URL, and no client secret exists.
-SPOTIFY_CLIENT_ID = ""
+SPOTIFY_CLIENT_ID = "fbacfb3037ef4217addb3cb8bc5a736f"
 # Spotify redirects only to https (or loopback); this static page forwards the phone back to the box.
 RELAY_URL = "https://lyricpi-relay.vercel.app/"
 
