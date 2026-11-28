@@ -315,9 +315,11 @@ function renderLyrics() {
     }
     pane.classList.remove('swap');
   };
-  if (trackChanged && pane.dataset.kind) {
+  // Cached lyrics can land inside the fade-out; a stale timer would then rebuild "loading" over them.
+  clearTimeout(LY.pendingBuild);
+  if ((trackChanged && pane.dataset.kind) || pane.classList.contains('swap')) {
     pane.classList.add('swap');
-    setTimeout(build, 260);
+    LY.pendingBuild = setTimeout(build, 260);
   } else {
     build();
   }
@@ -460,13 +462,19 @@ const fill = $('.fill');
 const elapsedEl = $('#elapsed');
 const remainingEl = $('#remaining');
 let lastSecond = -1;
+let lastFillPx = -1;
 
-function frame() {
-  requestAnimationFrame(frame);
+// A timer, not requestAnimationFrame: any style write per vsync makes Chromium produce
+// 60 frames/s, about 0.4 core on the Pi 4. DOM is touched only when a pixel or a line changes.
+function tick() {
   if (stage.dataset.view !== 'player' || !snap || !snap.track) return;
   const pos = position();
   const dur = snap.track.duration_ms || 1;
-  fill.style.transform = `scaleX(${(pos / dur).toFixed(4)})`;
+  const fillPx = Math.round((pos / dur) * fill.offsetWidth);
+  if (fillPx !== lastFillPx) {
+    lastFillPx = fillPx;
+    fill.style.transform = `scaleX(${(pos / dur).toFixed(4)})`;
+  }
   const sec = Math.floor(pos / 1000);
   if (sec !== lastSecond) {
     lastSecond = sec;
@@ -478,7 +486,7 @@ function frame() {
     if (idx !== LY.active) placeLines(idx, Math.abs(idx - LY.active) > 6);
   }
 }
-requestAnimationFrame(frame);
+setInterval(tick, 50);
 
 // ---------- clock ----------
 
