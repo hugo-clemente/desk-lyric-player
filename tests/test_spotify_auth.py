@@ -77,3 +77,28 @@ def test_no_token_means_login():
 
     with pytest.raises(NeedsLogin):
         asyncio.run(go())
+
+
+def test_player_command_accepts_a_non_json_success_body(tmp_path):
+    # Spotify really does this for play/pause; it once raised JSONDecodeError on every key press.
+    from lyricpi.spotify import SpotifyBackend
+
+    store = TokenStore(tmp_path / "token.json")
+    store.save(Token("access", "refresh", time.time() + 3600))
+
+    async def pause(request):
+        return web.Response(text="1Wr1N3kq", content_type="text/plain")
+
+    async def go():
+        app = web.Application()
+        app.router.add_put("/v1/me/player/pause", pause)
+        server = TestServer(app)
+        await server.start_server()
+        try:
+            async with aiohttp.ClientSession() as s:
+                auth = SpotifyAuth(s, "cid", RELAY_URL, store, "http://unused/api/token")
+                await SpotifyBackend(s, auth, str(server.make_url("/v1"))).pause()
+        finally:
+            await server.close()
+
+    asyncio.run(go())

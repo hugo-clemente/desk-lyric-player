@@ -308,7 +308,10 @@ class SpotifyBackend:
                         raise Offline(f"Spotify {r.status}")
                     if r.status >= 400:
                         raise Rejected(_error_reason(text, r.status))
-                    return json.loads(text) if text.strip() else None
+                    # Player commands answer 200 with a non-JSON body, though the docs promise an empty 204.
+                    if r.content_type != "application/json" or not text.strip():
+                        return None
+                    return json.loads(text)
             except (aiohttp.ClientError, asyncio.TimeoutError) as e:
                 raise Offline(str(e)) from e
         raise NeedsLogin()
